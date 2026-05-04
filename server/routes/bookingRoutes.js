@@ -5,7 +5,7 @@ const {
   getDriverBookings, 
   getTravelerBookings, 
   updateBookingStatus,
-  deleteBooking
+  cancelBooking 
 } = require('../controllers/bookingController');
 const { verifyToken, requireRole } = require('../middleware/authMiddleware');
 
@@ -14,7 +14,7 @@ router.use(verifyToken);
 // Traveler routes
 router.post('/', requireRole('traveler'), createBooking);
 router.get('/my-bookings', requireRole('traveler'), getTravelerBookings);
-router.delete('/:id', requireRole('traveler'), deleteBooking);
+router.put('/:id/cancel', requireRole('traveler'), cancelBooking);
 
 // Driver routes
 router.get('/requests', requireRole('driver'), getDriverBookings);
